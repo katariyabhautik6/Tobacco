@@ -1,0 +1,718 @@
+.fl-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(5, 4, 3, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  animation: backdropFadeIn 0.25s ease both;
+}
+
+@media (min-width: 768px) {
+  .fl-drawer-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.fl-drawer-panel {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  border-radius: var(--radius-lg);
+  background: var(--bg-modal);
+  border: 1px solid var(--border-gold-medium);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalFadeIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fl-drawer-panel.is-wide,
+.fl-drawer-panel.is-bill-panel {
+  max-width: 660px;
+}
+
+/* Boutique Bill / Receipt Styling */
+.fl-bill-sheet {
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold-medium);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.fl-express-eta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(42, 132, 128, 0.14);
+  border: 1px solid rgba(121, 216, 190, 0.34);
+}
+
+.fl-express-eta-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #79d8be;
+}
+
+.fl-express-eta-left strong {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.fl-express-eta-left span {
+  display: block;
+  font-size: 0.66rem;
+  color: #9be8d2;
+}
+
+.fl-express-zip-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(6, 9, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.fl-express-zip-box label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.fl-express-zip-box input {
+  width: 54px;
+  background: transparent;
+  border: none;
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+.fl-bill-age-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.fl-bill-age-check svg {
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.fl-bill-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(212, 175, 90, 0.35);
+}
+
+.fl-bill-brand {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.fl-bill-meta {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.fl-bill-ref {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(212, 175, 90, 0.12);
+  border: 1px solid var(--border-gold-subtle);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-bill-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fl-bill-item-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle-chip);
+  border: 1px solid var(--border-dark);
+}
+
+@media (max-width: 480px) {
+  .fl-bill-item-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+.fl-bill-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-gold-subtle);
+}
+
+.fl-bill-item-info {
+  min-width: 0;
+}
+
+.fl-bill-item-name {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.fl-bill-item-name:hover {
+  color: var(--gold-bright);
+}
+
+.fl-bill-item-unit {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.fl-bill-qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold-subtle);
+  background: rgba(20, 15, 11, 0.92);
+}
+
+.fl-bill-qty-controls button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  background: rgba(212, 175, 90, 0.12);
+}
+
+.fl-bill-qty-controls button:hover {
+  background: rgba(212, 175, 90, 0.28);
+}
+
+.fl-bill-qty-controls span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-bill-line-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.fl-bill-line-right strong {
+  font-family: var(--font-editorial);
+  font-size: 1rem;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-bill-remove {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+.fl-bill-remove:hover {
+  color: var(--gold-bright);
+}
+
+.fl-bill-divider {
+  height: 1px;
+  border-top: 1px dashed rgba(212, 175, 90, 0.35);
+}
+
+.fl-bill-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.fl-bill-totals > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fl-bill-totals dt {
+  color: var(--text-secondary);
+}
+
+.fl-bill-totals dd {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-bill-grand-row {
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(212, 175, 90, 0.32);
+}
+
+.fl-bill-grand-row dt {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fl-bill-grand-row dd {
+  font-family: var(--font-editorial);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.fl-buy-btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+/* Order Confirmed Receipt View */
+.fl-order-success-card {
+  padding: 28px 20px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at top center, rgba(212, 175, 90, 0.18) 0%, rgba(12, 9, 7, 0.96) 72%);
+  border: 1px solid var(--border-gold-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.fl-order-success-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(212, 175, 90, 0.16);
+  border: 2px solid var(--gold-bright);
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 28px rgba(212, 175, 90, 0.35);
+}
+
+.fl-order-ribbon {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--gold-gradient);
+  color: var(--text-dark-on-gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.fl-order-success-card h4 {
+  font-family: var(--font-editorial);
+  font-size: 1.32rem;
+  color: var(--text-primary);
+}
+
+.fl-order-success-card p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.fl-order-success-card strong {
+  color: var(--gold-bright);
+}
+
+.fl-receipt-mini-lines {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 7, 5, 0.72);
+  border: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fl-receipt-mini-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.fl-drawer-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fl-drawer-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-bright);
+}
+
+.fl-drawer-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold-subtle);
+  background: rgba(212, 175, 90, 0.08);
+  color: var(--gold-bright);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.fl-drawer-back-btn:hover {
+  border-color: var(--border-gold-medium);
+  background: rgba(212, 175, 90, 0.16);
+}
+
+.fl-drawer-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fl-drawer-title-group h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fl-compare-single {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fl-compare-prompt {
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 10, 8, 0.86);
+  border: 1px dashed var(--border-gold-medium);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fl-compare-prompt p {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.fl-compare-prompt strong {
+  color: var(--gold-bright);
+}
+
+.fl-drawer-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fl-drawer-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold-subtle);
+  background: rgba(212, 175, 90, 0.08);
+  color: var(--gold-bright);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.fl-drawer-clear-btn:hover {
+  border-color: var(--gold-bright);
+  background: rgba(212, 175, 90, 0.16);
+}
+
+.fl-drawer-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: rgba(255, 240, 215, 0.06);
+}
+
+.fl-drawer-close:hover {
+  color: var(--gold-bright);
+  background: rgba(212, 175, 90, 0.15);
+}
+
+.fl-drawer-body {
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fl-drawer-empty {
+  padding: 36px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 9, 7, 0.7);
+  border: 1px solid var(--border-gold-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  color: var(--gold-primary);
+}
+
+.fl-drawer-empty h4 {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.fl-drawer-empty p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+/* Comparison Table */
+.fl-compare-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold-subtle);
+  background: rgba(10, 7, 5, 0.78);
+}
+
+.fl-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+  font-size: 0.76rem;
+}
+
+.fl-compare-table th,
+.fl-compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-dark);
+  vertical-align: top;
+  text-align: left;
+}
+
+.fl-compare-table tbody th {
+  width: 150px;
+  color: var(--gold-primary);
+  font-weight: 600;
+  background: rgba(20, 15, 11, 0.85);
+}
+
+.fl-compare-table td {
+  color: var(--text-secondary);
+  line-height: 1.45;
+  min-width: 170px;
+}
+
+.fl-compare-col-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fl-compare-col-head img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-gold-subtle);
+}
+
+.fl-compare-item-link {
+  font-family: var(--font-editorial);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.fl-compare-item-link:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.fl-compare-remove {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+}
+
+.fl-compare-remove:hover {
+  color: var(--gold-bright);
+}
+
+/* Favourites Grid */
+.fl-fav-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fl-fav-card {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 10, 8, 0.88);
+  border: 1px solid var(--border-gold-subtle);
+  align-items: center;
+}
+
+.fl-fav-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-gold-subtle);
+}
+
+.fl-fav-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fl-fav-cat {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.fl-fav-info h4 {
+  font-family: var(--font-editorial);
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.fl-fav-info p {
+  font-size: 0.72rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.fl-fav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.fl-fav-actions .outline-gold-btn {
+  padding: 5px 12px;
+  font-size: 0.68rem;
+}
+
+.fl-fav-comp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold-subtle);
+  background: rgba(212, 175, 90, 0.08);
+  color: var(--gold-bright);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.fl-fav-comp-btn.is-active {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: var(--text-dark-on-gold);
+}
+
+.fl-fav-remove-btn {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 6px;
+}
+
+.fl-fav-remove-btn:hover {
+  color: var(--gold-bright);
+}
+
+.fl-drawer-notice {
+  font-size: 0.69rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}

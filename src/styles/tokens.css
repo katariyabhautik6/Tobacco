@@ -1,0 +1,56 @@
+:root {
+  /* Default Clean White Zepto Surface Palette (overridden dynamically by themePresets.js) */
+  --bg-page: #ffffff;
+  --bg-shell: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.94);
+  --bg-header: #ffffff;
+  --bg-modal: #ffffff;
+  --bg-input: #f3f4f6;
+  --bg-subtle-chip: rgba(15, 23, 42, 0.05);
+
+  /* Brand & Price Accents */
+  --gold-primary: #8c2f87;
+  --gold-bright: #5e17eb;
+  --gold-muted: #9f7e3c;
+  --gold-bronze: #7f602c;
+  --gold-gradient: linear-gradient(135deg, #ff3269 0%, #e11d48 100%);
+  --gold-gradient-soft: linear-gradient(180deg, rgba(94, 23, 235, 0.08) 0%, rgba(94, 23, 235, 0.02) 100%);
+  --price-green: #138a36;
+
+  /* Borders & Hairlines */
+  --border-gold-subtle: rgba(15, 23, 42, 0.1);
+  --border-gold-medium: rgba(15, 23, 42, 0.18);
+  --border-gold-strong: rgba(225, 29, 72, 0.48);
+  --border-dark: rgba(15, 23, 42, 0.08);
+
+  /* Typography Colors */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-dark-on-gold: #ffffff;
+
+  /* Typography Families */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --shadow-gold-glow: 0 6px 20px rgba(225, 29, 72, 0.16);
+  --shadow-shell: none;
+
+  /* Layout Dimensions */
+  --mobile-shell-max: 430px;
+  --header-height: 66px;
+  --bottom-nav-height: 64px;
+}
