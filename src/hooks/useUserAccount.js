@@ -180,33 +180,40 @@ export function useUserAccount(showToast, onChangeZip) {
     [showToast]
   );
 
-  const recordOrder = useCallback((orderId, cartItems, total, zip, paymentMethod = 'Express Card') => {
-    const now = new Date();
-    const formatted = now.toLocaleString('en-US', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-    const newOrder = {
-      id: orderId,
-      status: 'Order delivered',
-      placedAt: formatted,
-      total: Number(total),
-      zip: zip || '10001',
-      paymentMethod,
-      items: cartItems.map((i) => ({
-        id: i.id,
-        name: i.name,
-        image: i.image,
-        price: i.price,
-        qty: i.qty,
-        lineTotal: i.lineTotal
-      }))
-    };
-    setOrders((prev) => [newOrder, ...prev]);
-  }, []);
+  const recordOrder = useCallback(
+    (orderId, cartItems, total, zip, paymentMethod = 'Express Card') => {
+      const amount = Number(total) || 0;
+      if (paymentMethod === 'Flavor & Leaf Wallet') {
+        setWalletBalance((prev) => Number(Math.max(0, prev - amount).toFixed(2)));
+      }
+      const now = new Date();
+      const formatted = now.toLocaleString('en-US', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const newOrder = {
+        id: orderId,
+        status: 'Order delivered',
+        placedAt: formatted,
+        total: amount,
+        zip: zip || '10001',
+        paymentMethod,
+        items: cartItems.map((i) => ({
+          id: i.id,
+          name: i.name,
+          image: i.image,
+          price: i.price,
+          qty: i.qty,
+          lineTotal: i.lineTotal
+        }))
+      };
+      setOrders((prev) => [newOrder, ...prev]);
+    },
+    []
+  );
 
   const addAddress = useCallback(
     (addr) => {

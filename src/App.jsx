@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Percent, ShoppingCart } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import {
   CATALOGUE_ITEMS,
   CATEGORY_CARDS,
@@ -10,6 +10,8 @@ import { useSavedCollections } from './hooks/useSavedCollections';
 import { useUserAccount } from './hooks/useUserAccount';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { AmbientBackground } from './components/layout/AmbientBackground';
+import { AdBannerCarousel } from './components/layout/AdBannerCarousel';
+import { AgeVerificationGate } from './components/intro/AgeVerificationGate';
 import { IntroOverlay } from './components/intro/IntroOverlay';
 import { Header } from './components/layout/Header';
 import { BottomNav } from './components/layout/BottomNav';
@@ -18,6 +20,7 @@ import { CategoryBrowser } from './sections/CategoryBrowser';
 import { EditorialShowcase } from './sections/EditorialShowcase';
 import { FeaturedInfoPanel } from './sections/FeaturedInfoPanel';
 import { InfoModal } from './components/ui/InfoModal';
+import { ProductDetailPage } from './components/ui/ProductDetailPage';
 import { ProfileModal } from './components/ui/ProfileModal';
 import { CollectionDrawer } from './components/ui/CollectionDrawer';
 import { ToastNotice } from './components/ui/ToastNotice';
@@ -42,10 +45,26 @@ export default function App() {
   const [collectionView, setCollectionView] = useState(null);
   const [inStorefront, setInStorefront] = useState(false);
   const [introCovered, setIntroCovered] = useState(false);
+  const [isAgeVerified, setIsAgeVerified] = useState(() => {
+    try {
+      return (
+        localStorage.getItem('fl_age_verified_v1') === 'true' ||
+        sessionStorage.getItem('fl_age_verified_v1') === 'true'
+      );
+    } catch {
+      return false;
+    }
+  });
   const storefrontRef = useRef(null);
   const introSpacerRef = useRef(null);
 
-  useScrollReveal(storefrontRef, `${browseCategoryId || 'all'}::${catalogueSearch}`);
+  const isAccountPageOpen = modalState?.type === 'profile';
+  const isProductPageOpen = modalState?.type === 'product' && Boolean(modalState?.item);
+
+  useScrollReveal(
+    storefrontRef,
+    `${browseCategoryId || 'all'}::${catalogueSearch}::${isAccountPageOpen}::${isProductPageOpen}`
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [searchCategoryFilter, setSearchCategoryFilter] = useState('all');
   const [deliveryZip, setDeliveryZip] = useState('10001');
@@ -137,6 +156,11 @@ export default function App() {
     clearFavourites
   } = useSavedCollections(entryById, showToast);
 
+  const cartSubtotal = useMemo(
+    () => cartItems.reduce((sum, item) => sum + (item.lineTotal || 0), 0),
+    [cartItems]
+  );
+
   const account = useUserAccount(showToast, setDeliveryZip);
 
   useEffect(() => {
@@ -151,12 +175,6 @@ export default function App() {
       document.documentElement.removeAttribute('data-motion');
     }
   }, [preferences]);
-
-  const cartSubtotal = useMemo(
-    () => cartItems.reduce((sum, item) => sum + item.lineTotal, 0),
-    [cartItems]
-  );
-  const freeShippingRemaining = Math.max(0, 35 - cartSubtotal);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -210,16 +228,53 @@ export default function App() {
     setCollectionView(null);
   };
 
+  const scrollToSection = useCallback((id) => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }, []);
+
   const handleSelectCategoryAndScroll = (catId) => {
+    setCatalogueSearch('');
+    setSearchQuery('');
     handleBrowseCategory(catId);
-    if (catId) {
-      document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection(catId ? 'section-catalogue' : 'storefront-shell');
   };
+
+  const handleSelectMegaMenuItem = (item) => {
+    if (!item) return;
+    setModalState(null);
+    setCollectionView(null);
+    setBrowseCategoryId(item.categoryId || null);
+    setCatalogueSearch(item.name);
+    setSearchQuery(item.name);
+    setActiveTab('categories');
+    scrollToSection('section-catalogue');
+  };
+
+  const handleAgeVerified = useCallback((rememberMe) => {
+    try {
+      sessionStorage.setItem('fl_age_verified_v1', 'true');
+      if (rememberMe) {
+        localStorage.setItem('fl_age_verified_v1', 'true');
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    setIsAgeVerified(true);
+  }, []);
 
   const handleOpenProductDetails = (item) => {
     setCollectionView(null);
     setModalState({ type: 'product', item });
+    requestAnimationFrame(() => {
+      const shell = document.getElementById('storefront-shell');
+      if (shell) {
+        shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   };
 
   const handleOpenModalType = (type, section = 'orders') => {
@@ -282,6 +337,13 @@ export default function App() {
   );
 
   useEffect(() => {
+    if (!isAgeVerified) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+    document.body.style.overflow = '';
     const el = storefrontRef.current;
     const spacer = introSpacerRef.current;
     if (typeof IntersectionObserver === 'undefined') return undefined;
@@ -314,9 +376,11 @@ export default function App() {
     }
 
     return () => cleanups.forEach((fn) => fn());
-  }, []);
+  }, [isAgeVerified]);
 
-  const isAccountPageOpen = modalState?.type === 'profile';
+  if (!isAgeVerified) {
+    return <AgeVerificationGate onVerified={handleAgeVerified} />;
+  }
 
   return (
     <div className="app-stage">
@@ -326,10 +390,19 @@ export default function App() {
       <div className="mobile-shell" id="storefront-shell" ref={storefrontRef}>
         <AmbientBackground themeId={themeId} />
 
+        <AdBannerCarousel
+          onSelectCategory={handleSelectCategoryAndScroll}
+          themeId={themeId}
+        />
+
         <Header
           activeCategoryId={browseCategoryId}
           onSelectCategory={handleSelectCategoryAndScroll}
+          onSelectMegaMenuItem={handleSelectMegaMenuItem}
           cartCount={cartCount}
+          cartSubtotal={cartSubtotal}
+          favouriteCount={favouriteItems.length}
+          accountName={account.profile.name}
           searchQuery={searchQuery}
           searchResults={searchResults}
           themeId={themeId}
@@ -343,14 +416,15 @@ export default function App() {
           onSelectSearchItem={handleOpenProductDetails}
           onSubmitSearchToCatalogue={(q) => {
             setModalState(null);
+            setCollectionView(null);
             setBrowseCategoryId(null);
+            setActiveTab('categories');
             setCatalogueSearch(q);
-            requestAnimationFrame(() => {
-              document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
+            scrollToSection('section-catalogue');
           }}
           onGoHome={handleGoHome}
           onOpenModal={handleOpenModalType}
+          onOpenWishlist={() => handleOpenCollection('favourites')}
           onOpenCart={() => handleOpenCollection('cart')}
         />
 
@@ -378,6 +452,22 @@ export default function App() {
               preferences={preferences}
               onUpdatePreferences={setPreferences}
               onOpenCompliance={() => setModalState({ type: 'information' })}
+            />
+          </main>
+        ) : isProductPageOpen ? (
+          <main className="fl-account-page-main">
+            <ProductDetailPage
+              item={modalState.item}
+              onBack={() => setModalState(null)}
+              onSelectCategory={handleSelectCategoryAndScroll}
+              onSelectItem={handleOpenProductDetails}
+              cartQty={cartQtyById[modalState.item.id] || 0}
+              isFavourite={favouriteIds.includes(modalState.item.id)}
+              onAddToCart={addToCart}
+              onUpdateCartQty={updateCartQty}
+              onBuyNowItem={handleBuyNowItem}
+              onToggleFavourite={toggleFavourite}
+              onNotify={showToast}
             />
           </main>
         ) : (
@@ -415,8 +505,14 @@ export default function App() {
             <FeaturedInfoPanel
               onOpenCompliance={() => handleOpenModalType('information')}
               onSelectCategory={handleSelectCategoryAndScroll}
+              onBrowseAll={() => {
+                setBrowseCategoryId(null);
+                setCatalogueSearch('');
+                document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               onOpenProfile={(sec) => handleOpenModalType('profile', typeof sec === 'string' ? sec : 'orders')}
               onOpenCart={() => handleOpenCollection('cart')}
+              onNotify={showToast}
               deliveryZip={deliveryZip}
               onChangeZip={(zip) => {
                 setDeliveryZip(zip);
@@ -426,59 +522,38 @@ export default function App() {
           </main>
         )}
 
-        {/* Zepto-Style Floating Offers + Cart CTA Bar (Photo 1 & Photo 2) */}
-        {inStorefront && !collectionView && (
+        {/* Floating Cart CTA */}
+        {inStorefront && !collectionView && cartCount > 0 && (
           <div className="fl-zepto-bottom-bar">
             <button
               type="button"
-              className="fl-offer-float-pill"
+              className="fl-cart-float-cta"
               onClick={() => handleOpenCollection('cart')}
             >
-              <span className="fl-offer-badge-icon">
-                <Percent size={14} />
-              </span>
-              <div className="fl-offer-float-text">
-                <strong>
-                  {freeShippingRemaining === 0
-                    ? 'FREE US Express Unlocked!'
-                    : 'Unlock FREE Express Delivery'}
-                </strong>
+              <ShoppingCart size={16} strokeWidth={2.3} />
+              <div className="fl-cart-float-meta">
+                <strong>Cart</strong>
                 <span>
-                  {freeShippingRemaining === 0
-                    ? `Subtotal $${cartSubtotal.toFixed(2)} • Priority Dispatch`
-                    : `Shop for $${freeShippingRemaining.toFixed(2)} more`}
+                  {cartCount} {cartCount === 1 ? 'item' : 'items'}
                 </span>
               </div>
             </button>
-
-            {cartCount > 0 && (
-              <button
-                type="button"
-                className="fl-cart-float-cta"
-                onClick={() => handleOpenCollection('cart')}
-              >
-                <ShoppingCart size={16} strokeWidth={2.3} />
-                <div className="fl-cart-float-meta">
-                  <strong>Cart</strong>
-                  <span>
-                    {cartCount} {cartCount === 1 ? 'item' : 'items'}
-                  </span>
-                </div>
-              </button>
-            )}
           </div>
         )}
 
         {inStorefront && (
           <BottomNav
-            activeTab={activeTab}
+            activeTab={isAccountPageOpen ? 'orders' : activeTab}
             onGoHome={handleGoHome}
             onBrowseCategories={() => {
+              setModalState(null);
               setBrowseCategoryId(null);
               setActiveTab('categories');
-              document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              requestAnimationFrame(() => {
+                document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
             }}
-            onOpenCart={() => handleOpenCollection('cart')}
+            onOpenOrders={() => handleOpenModalType('profile', 'orders')}
             onOpenCorner={() => handleSelectCategoryAndScroll('cigarettes')}
           />
         )}
@@ -487,7 +562,9 @@ export default function App() {
       <ToastNotice message={toastMessage} onDismiss={() => setToastMessage('')} />
 
       <InfoModal
-        modalState={modalState?.type === 'profile' ? null : modalState}
+        modalState={
+          modalState?.type === 'profile' || modalState?.type === 'product' ? null : modalState
+        }
         onClose={() => setModalState(null)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -508,10 +585,13 @@ export default function App() {
 
       <CollectionDrawer
         activeView={collectionView}
+        onSwitchView={setCollectionView}
         onClose={() => setCollectionView(null)}
         cartItems={cartItems}
         cartCount={cartCount}
         favouriteItems={favouriteItems}
+        walletBalance={account.walletBalance}
+        deliveryZip={deliveryZip}
         onUpdateQty={updateCartQty}
         onRemoveCart={removeFromCart}
         onClearCart={clearCart}
@@ -520,8 +600,11 @@ export default function App() {
         onAddToCart={addToCart}
         onInspectItem={handleOpenProductDetails}
         onBrowseCategories={() => {
+          setModalState(null);
           setBrowseCategoryId(null);
-          document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          requestAnimationFrame(() => {
+            document.getElementById('section-catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
         }}
         onCheckoutOrder={account.recordOrder}
       />

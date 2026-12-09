@@ -6,7 +6,7 @@ export function BottomNav({
   activeTab,
   onGoHome,
   onBrowseCategories,
-  onOpenCart,
+  onOpenOrders,
   onOpenCorner
 }) {
   return (
@@ -31,8 +31,8 @@ export function BottomNav({
 
       <button
         type="button"
-        className={`fl-bnav-item ${activeTab === 'cart' ? 'is-active' : ''}`}
-        onClick={onOpenCart}
+        className={`fl-bnav-item ${activeTab === 'orders' ? 'is-active' : ''}`}
+        onClick={onOpenOrders}
       >
         <ShoppingBag size={19} strokeWidth={2} />
         <span>Buy Again</span>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
+  CreditCard,
   Heart,
   Minus,
   Plus,
@@ -10,6 +11,7 @@ import {
   ShoppingBag,
   Trash2,
   Truck,
+  Wallet,
   X
 } from 'lucide-react';
 import { BRAND_INFO } from '../../data/catalogData';
@@ -17,10 +19,13 @@ import './CollectionDrawer.css';
 
 export function CollectionDrawer({
   activeView,
+  onSwitchView,
   onClose,
   cartItems,
   cartCount,
   favouriteItems,
+  walletBalance = 0,
+  deliveryZip = '10001',
   onUpdateQty,
   onRemoveCart,
   onClearCart,
@@ -32,7 +37,12 @@ export function CollectionDrawer({
   onCheckoutOrder
 }) {
   const [orderReceipt, setOrderReceipt] = useState(null);
-  const [zipCode, setZipCode] = useState('10001');
+  const [zipCode, setZipCode] = useState(deliveryZip);
+  const [paymentMethod, setPaymentMethod] = useState('Express Card');
+
+  useEffect(() => {
+    setZipCode(deliveryZip || '10001');
+  }, [deliveryZip]);
 
   useEffect(() => {
     if (!activeView) {
@@ -67,6 +77,7 @@ export function CollectionDrawer({
 
   const handleBuyNow = () => {
     if (cartItems.length === 0) return;
+    if (paymentMethod === 'Flavor & Leaf Wallet' && walletBalance < grandTotal) return;
     const orderId = `FL-${Math.floor(100000 + Math.random() * 900000)}`;
     const snapshot = cartItems.map((i) => ({
       id: i.id,
@@ -76,11 +87,12 @@ export function CollectionDrawer({
       qty: i.qty,
       lineTotal: i.lineTotal
     }));
-    onCheckoutOrder?.(orderId, snapshot, grandTotal.toFixed(2), zipCode || '10001');
+    onCheckoutOrder?.(orderId, snapshot, grandTotal.toFixed(2), zipCode || '10001', paymentMethod);
     setOrderReceipt({
       orderId,
       itemCount: cartCount,
       zip: zipCode || '10001',
+      paymentMethod,
       total: grandTotal.toFixed(2),
       items: snapshot.map((i) => ({ name: i.name, qty: i.qty, total: i.lineTotal.toFixed(2) }))
     });
@@ -120,6 +132,28 @@ export function CollectionDrawer({
           </div>
 
           <div className="fl-drawer-head-actions">
+            {onSwitchView && (
+              <div className="fl-drawer-view-switch" role="tablist" aria-label="Switch drawer view">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isCart}
+                  className={isCart ? 'is-active' : ''}
+                  onClick={() => onSwitchView('cart')}
+                >
+                  Bag ({cartCount})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={!isCart}
+                  className={!isCart ? 'is-active' : ''}
+                  onClick={() => onSwitchView('favourites')}
+                >
+                  Saved ({favouriteItems.length})
+                </button>
+              </div>
+            )}
             {isCart && cartItems.length > 0 && !orderReceipt && (
               <button
                 type="button"
@@ -161,8 +195,8 @@ export function CollectionDrawer({
                 <span className="fl-order-ribbon">EXPRESS ORDER CONFIRMED</span>
                 <h4>Bill #{orderReceipt.orderId}</h4>
                 <p>
-                  Dispatched to US ZIP <strong>{orderReceipt.zip}</strong> (ETA 25–40 mins) •
-                  Total Paid <strong>${orderReceipt.total}</strong>
+                  Dispatched to US ZIP <strong>{orderReceipt.zip}</strong> (ETA 25–40 mins) •{' '}
+                  {orderReceipt.paymentMethod} • Total Paid <strong>${orderReceipt.total}</strong>
                 </p>
 
                 <div className="fl-receipt-mini-lines">
@@ -312,6 +346,33 @@ export function CollectionDrawer({
                   </div>
                 </dl>
 
+                <div className="fl-bill-pay-selector" role="radiogroup" aria-label="Payment method">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={paymentMethod === 'Express Card'}
+                    className={`fl-bill-pay-option ${paymentMethod === 'Express Card' ? 'is-active' : ''}`}
+                    onClick={() => setPaymentMethod('Express Card')}
+                  >
+                    <CreditCard size={14} />
+                    <span>Express Card</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={paymentMethod === 'Flavor & Leaf Wallet'}
+                    disabled={walletBalance < grandTotal}
+                    className={`fl-bill-pay-option ${paymentMethod === 'Flavor & Leaf Wallet' ? 'is-active' : ''}`}
+                    onClick={() => setPaymentMethod('Flavor & Leaf Wallet')}
+                  >
+                    <Wallet size={14} />
+                    <span>
+                      Wallet (${walletBalance.toFixed(2)}
+                      {walletBalance < grandTotal ? ' • Low' : ''})
+                    </span>
+                  </button>
+                </div>
+
                 <div className="fl-bill-age-check">
                   <ShieldCheck size={14} />
                   <span>Adult signature verified upon doorstep arrival</span>
@@ -320,9 +381,11 @@ export function CollectionDrawer({
                 <button
                   type="button"
                   className="gold-pill-btn fl-buy-btn"
+                  disabled={paymentMethod === 'Flavor & Leaf Wallet' && walletBalance < grandTotal}
                   onClick={handleBuyNow}
                 >
-                  Buy Now — ${grandTotal.toFixed(2)}
+                  Buy Now ({paymentMethod === 'Flavor & Leaf Wallet' ? 'Wallet' : 'Card'}) — $
+                  {grandTotal.toFixed(2)}
                 </button>
               </div>
             )

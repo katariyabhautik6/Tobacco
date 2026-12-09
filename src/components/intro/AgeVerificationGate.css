@@ -1,0 +1,271 @@
+.fl-age-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(40, 53, 147, 0.42) 0%, transparent 52%),
+    radial-gradient(circle at 78% 82%, rgba(94, 23, 235, 0.28) 0%, transparent 50%),
+    rgba(10, 14, 26, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow-y: auto;
+}
+
+.fl-age-gate-card {
+  position: relative;
+  width: min(640px, 100%);
+  background: #ffffff;
+  color: #111827;
+  border-radius: 10px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: ageGateAppear 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ageGateAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fl-age-gate-top-checkers {
+  height: 12px;
+  width: 100%;
+  background-image:
+    linear-gradient(90deg, #4b6bfb 50%, rgba(75, 107, 251, 0.14) 50%);
+  background-size: 28px 12px;
+}
+
+.fl-age-gate-body {
+  padding: clamp(22px, 4vw, 38px) clamp(20px, 4.5vw, 44px) clamp(24px, 4vw, 36px);
+  text-align: center;
+}
+
+.fl-age-gate-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.fl-age-gate-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #283593;
+  padding: 4px;
+  background: #ffffff;
+}
+
+.fl-age-gate-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.fl-age-gate-brand-name {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: #283593;
+}
+
+.fl-age-gate-brand-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #3949ab;
+  margin-top: 4px;
+}
+
+.fl-age-gate-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.fl-age-gate-divider {
+  width: 100%;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 auto 18px;
+}
+
+.fl-age-gate-copy {
+  font-size: clamp(0.86rem, 1.5vw, 0.96rem);
+  line-height: 1.62;
+  color: #1f2937;
+  max-width: 540px;
+  margin: 0 auto 24px;
+}
+
+.fl-age-dob-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 390px;
+  margin: 0 auto 18px;
+}
+
+@media (max-width: 440px) {
+  .fl-age-dob-grid {
+    gap: 8px;
+  }
+}
+
+.fl-age-field {
+  position: relative;
+  text-align: left;
+}
+
+.fl-age-field-label {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  padding: 0 5px;
+  background: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7280;
+  z-index: 1;
+}
+
+.fl-age-field:focus-within .fl-age-field-label {
+  color: #1976d2;
+}
+
+.fl-age-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fl-age-select:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.18);
+}
+
+.fl-age-error {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 14px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.fl-age-remember {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 4px auto 22px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fl-age-remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: #283593;
+  cursor: pointer;
+}
+
+.fl-age-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.fl-age-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fl-age-btn-primary {
+  background: #2b3292;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(43, 50, 146, 0.28);
+}
+
+.fl-age-btn-primary:hover {
+  background: #202678;
+  transform: translateY(-1px);
+}
+
+.fl-age-btn-secondary {
+  background: #2b3292;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(43, 50, 146, 0.22);
+}
+
+.fl-age-btn-secondary:hover {
+  background: #1f256d;
+  transform: translateY(-1px);
+}
+
+.fl-age-gate-denied {
+  padding: 6px 0 8px;
+}
+
+.fl-age-gate-denied-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fecaca;
+}
+
+.fl-age-gate-denied .fl-age-btn {
+  width: min(280px, 100%);
+  letter-spacing: 0.08em;
+}

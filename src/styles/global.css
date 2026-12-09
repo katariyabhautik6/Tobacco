@@ -95,7 +95,7 @@ a:focus-visible {
 @media (min-width: 900px) {
   .main-feed {
     gap: 30px;
-    padding: 20px clamp(24px, 3.2vw, 48px) 84px;
+    padding: 20px clamp(24px, 3.2vw, 48px) 118px;
   }
 }
 
@@ -228,7 +228,7 @@ a:focus-visible {
   z-index: 46;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   pointer-events: none;
 }

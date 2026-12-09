@@ -1,8 +1,63 @@
 .fl-browser-section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+}
+
+.fl-browser-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .fl-browser-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+.fl-browser-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   gap: 26px;
+}
+
+.fl-mobile-sidebar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (min-width: 960px) {
+  .fl-mobile-sidebar-bar {
+    display: none;
+  }
+}
+
+.fl-mobile-sidebar-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold-medium);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+.fl-mobile-sidebar-reset {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-bright);
 }
 
 /* Zepto Photo 2 Square Icon Category Grid */
@@ -25,10 +80,17 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
+  .fl-zepto-cat-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+}
+
+@media (min-width: 1220px) {
   .fl-zepto-cat-tiles {
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 14px 12px;
+    gap: 14px 10px;
   }
 }
 
@@ -219,9 +281,68 @@
 
 .fl-filtered-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
+}
+
+.fl-filtered-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.fl-crumb-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.fl-crumb-chip.is-accent {
+  border-color: var(--border-gold-medium);
+  color: var(--gold-bright);
+}
+
+.fl-crumb-chip.is-brand {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: var(--text-dark-on-gold, #ffffff);
+}
+
+.fl-sub-type-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.fl-sub-ribbon-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.fl-sub-ribbon-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-bright);
+  color: var(--text-primary);
+}
+
+.fl-sub-ribbon-pill.is-active {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: var(--text-dark-on-gold, #ffffff);
+  font-weight: 700;
 }
 
 .fl-back-pill {
@@ -327,18 +448,16 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .fl-catalogue-grid {
-    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1320px) {
   .fl-catalogue-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

@@ -1,24 +1,26 @@
 import { useEffect } from 'react';
 
 /**
- * Lightweight single-observer hook that toggles `.is-revealed` on `[data-reveal]`
- * elements inside `rootRef` as they enter the viewport using GPU transforms only.
+ * Reliable GPU scroll-reveal hook that observes both initially mounted `[data-reveal]`
+ * elements and dynamically re-rendered nodes (when switching tabs, categories, or
+ * returning from the Account Page) so sections never remain stuck at opacity 0.
  */
 export function useScrollReveal(rootRef, triggerKey = '') {
   useEffect(() => {
     const root = rootRef?.current;
     if (!root) return undefined;
 
-    const nodes = Array.from(root.querySelectorAll('[data-reveal]'));
-    if (nodes.length === 0) return undefined;
-
     const reduced =
       typeof window !== 'undefined' &&
       ((window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
         document.documentElement.getAttribute('data-motion') === 'reduced');
 
+    const revealNode = (node) => {
+      node.classList.add('is-revealed');
+    };
+
     if (reduced || typeof IntersectionObserver === 'undefined') {
-      nodes.forEach((n) => n.classList.add('is-revealed'));
+      root.querySelectorAll('[data-reveal]').forEach(revealNode);
       return undefined;
     }
 
@@ -26,20 +28,39 @@ export function useScrollReveal(rootRef, triggerKey = '') {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
+            revealNode(entry.target);
             observer.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.02 }
     );
 
-    nodes.forEach((node) => {
-      if (!node.classList.contains('is-revealed')) {
-        observer.observe(node);
-      }
-    });
+    const scanAndObserve = () => {
+      const vh = window.innerHeight || 900;
+      root.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top < vh * 0.98) {
+          revealNode(node);
+        } else {
+          observer.observe(node);
+        }
+      });
+    };
 
-    return () => observer.disconnect();
+    scanAndObserve();
+
+    let mutationObs;
+    if (typeof MutationObserver !== 'undefined') {
+      mutationObs = new MutationObserver(() => {
+        scanAndObserve();
+      });
+      mutationObs.observe(root, { childList: true, subtree: true });
+    }
+
+    return () => {
+      observer.disconnect();
+      mutationObs?.disconnect();
+    };
   }, [rootRef, triggerKey]);
 }

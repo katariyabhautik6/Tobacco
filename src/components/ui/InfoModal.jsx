@@ -402,8 +402,8 @@ export function InfoModal({
               <p className="fl-modal-copy">
                 Flavor &amp; Leaf (ESTD 1881) is a US 21+ quick-commerce storefront offering express
                 dispatch across {BROWSE_CATEGORIES.length} complete collections including Cigarettes,
-                Premium Cigars, Cigarillos, Smokeless, Nicotine Pouches, Pipe, RYO, Hookah Shisha,
-                Vapes, Heated Tobacco, and Specialty Wraps.
+                Cigars, Pouches, Pipe Tobacco, Cigarillos, Smokeless Tobacco, RYO, Shisha, Vapes,
+                and Wraps.
               </p>
             </div>
 

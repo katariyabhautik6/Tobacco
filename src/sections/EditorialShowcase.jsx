@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { Award, Clock, Compass, Flame, Plus, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, Clock, Compass, Plus, ShieldCheck, Sparkles } from 'lucide-react';
 import { CATALOGUE_ITEMS } from '../data/catalogData';
+import { Product3DModel } from '../components/ui/Product3DModel';
 import './EditorialShowcase.css';
 
 const FLAVOR_DISCOVERY = [
@@ -74,7 +75,7 @@ export function EditorialShowcase({
                 className="fl-spotlight-media"
                 onClick={() => onInspectItem?.(item)}
               >
-                <img src={item.image} alt={item.name} width={220} height={220} loading="eager" />
+                <Product3DModel image={item.image} name={item.name} size="spotlight" />
               </button>
 
               <div className="fl-spotlight-info">

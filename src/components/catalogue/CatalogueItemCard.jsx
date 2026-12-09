@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Eye, Heart, ImageOff, Minus, Plus, Zap } from 'lucide-react';
+import React from 'react';
+import { Eye, Heart, Minus, Plus, Zap } from 'lucide-react';
+import { Product3DModel } from '../ui/Product3DModel';
 import './CatalogueItemCard.css';
 
 export function CatalogueItemCard({
@@ -12,8 +13,6 @@ export function CatalogueItemCard({
   onToggleFavourite,
   variant = 'grid'
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
   const packLine = item.packSize || item.formatSpec || item.categoryLabel;
   const subLine = item.strength ? `${packLine} • ${item.strength}` : packLine;
   const isFastExpress = item.deliveryTag === '20m Express';
@@ -37,21 +36,7 @@ export function CatalogueItemCard({
           }
         }}
       >
-        {imgFailed ? (
-          <div className="fl-img-fallback" role="img" aria-label={`${item.name} preview`}>
-            <ImageOff size={20} />
-          </div>
-        ) : (
-          <img
-            src={item.image}
-            alt={item.name}
-            width={320}
-            height={320}
-            loading="eager"
-            decoding="async"
-            onError={() => setImgFailed(true)}
-          />
-        )}
+        <Product3DModel image={item.image} name={item.name} size="card" />
 
         {/* Top-Left Express Speed / Strength Badge */}
         <span className={`fl-card-badge ${isFastExpress ? 'is-express' : ''}`}>

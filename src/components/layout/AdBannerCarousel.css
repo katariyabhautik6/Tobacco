@@ -1,0 +1,305 @@
+.fl-top-promo-stack {
+  width: 100%;
+  position: relative;
+  z-index: 46;
+}
+
+/* Thin Top Announcement Strip — Theme-Reactive */
+.fl-top-notice-strip {
+  width: 100%;
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-gold-subtle);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.fl-top-notice-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.fl-top-notice-icon {
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.fl-top-notice-strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
+}
+
+.fl-top-notice-text {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Sliding Promotional Ad Carousel — Theme-Reactive */
+.fl-ad-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-gold-subtle);
+}
+
+.fl-ad-slide {
+  width: 100%;
+  min-height: 82px;
+  padding: 10px 38px 18px;
+  color: var(--text-primary);
+  transition: background 0.35s ease, color 0.3s ease;
+  animation: adSlideFade 0.38s ease both;
+}
+
+@keyframes adSlideFade {
+  from {
+    opacity: 0.78;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fl-ad-slide-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fl-ad-left-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-right: 16px;
+  border-right: 1px solid var(--border-gold-medium);
+}
+
+@media (min-width: 960px) {
+  .fl-ad-left-brand {
+    display: flex;
+  }
+}
+
+.fl-ad-brand-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold-bright);
+  background: #ffffff;
+}
+
+.fl-ad-brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.fl-ad-brand-meta strong {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.fl-ad-brand-meta span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+  margin-top: 2px;
+}
+
+.fl-ad-center-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.fl-ad-headline {
+  font-size: clamp(0.9rem, 1.8vw, 1.38rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.fl-ad-headline-accent {
+  color: var(--gold-bright);
+}
+
+.fl-ad-subline {
+  font-size: clamp(0.64rem, 1vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.fl-ad-tags {
+  display: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+@media (min-width: 768px) {
+  .fl-ad-tags {
+    display: block;
+  }
+}
+
+.fl-ad-right-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.fl-ad-product-thumb-wrap {
+  display: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold-medium);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+@media (min-width: 640px) {
+  .fl-ad-product-thumb-wrap {
+    display: block;
+  }
+}
+
+.fl-ad-product-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fl-ad-partner-meta {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.15;
+  max-width: 120px;
+}
+
+@media (min-width: 1120px) {
+  .fl-ad-partner-meta {
+    display: flex;
+  }
+}
+
+.fl-ad-partner-crown {
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.fl-ad-partner-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-primary);
+}
+
+.fl-ad-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--gold-gradient);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  box-shadow: var(--shadow-gold-glow);
+  transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
+}
+
+.fl-top-promo-stack.is-dark .fl-ad-shop-btn {
+  color: #0b0f17;
+}
+
+.fl-ad-shop-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.fl-ad-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: var(--bg-subtle-chip);
+  border: 1px solid var(--border-gold-subtle);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  z-index: 2;
+}
+
+.fl-ad-nav-arrow:hover {
+  background: var(--bg-surface);
+  border-color: var(--gold-bright);
+}
+
+.fl-ad-nav-arrow.is-prev {
+  left: 8px;
+}
+
+.fl-ad-nav-arrow.is-next {
+  right: 8px;
+}
+
+.fl-ad-dots {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.fl-ad-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-gold-medium);
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.fl-ad-dot.is-active {
+  width: 22px;
+  background: var(--gold-bright);
+}
